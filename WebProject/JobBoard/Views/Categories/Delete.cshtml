@@ -1,0 +1,20 @@
+@model JobBoard.Models.Category
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<h2>Kategori Sil</h2>
+
+<div class="alert alert-danger">
+    <strong>Dikkat!</strong> Bu kategoriyi silmek istediğinizden emin misiniz?
+</div>
+
+<div>
+    <h4>@Model.Name</h4>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

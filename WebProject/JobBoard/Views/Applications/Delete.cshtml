@@ -1,0 +1,22 @@
+@model JobBoard.Models.JobApplication
+@{
+    ViewData["Title"] = "Başvuru Sil";
+}
+
+<h2>Başvuru Sil</h2>
+
+<div class="alert alert-danger">
+    <strong>Dikkat!</strong> Bu başvuruyu silmek istediğinizden emin misiniz?
+</div>
+
+<div>
+    <h4>@Model.ApplicantName</h4>
+    <p><strong>E-posta:</strong> @Model.ApplicantEmail</p>
+    <p><strong>İlan:</strong> @Model.JobPost?.Title</p>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

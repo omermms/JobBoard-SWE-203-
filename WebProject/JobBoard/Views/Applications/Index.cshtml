@@ -1,0 +1,30 @@
+@model IEnumerable<JobBoard.Models.JobApplication>
+@{
+    ViewData["Title"] = "Başvurular";
+}
+
+<h2>Tüm Başvurular</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ApplicantName)</th>
+            <th>@Html.DisplayNameFor(model => model.ApplicantEmail)</th>
+            <th>İlan</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.ApplicantName)</td>
+                <td>@Html.DisplayFor(modelItem => item.ApplicantEmail)</td>
+                <td>@item.JobPost?.Title</td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

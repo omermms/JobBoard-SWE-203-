@@ -1,0 +1,39 @@
+@model JobBoard.Models.JobPost
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<!-- TempData ile başarı mesajı gösterme -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h2>@Model.Title</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-3">Şirket Adı</dt>
+            <dd class="col-sm-9">@Model.CompanyName</dd>
+
+            <dt class="col-sm-3">Kategori</dt>
+            <dd class="col-sm-9">@Model.Category?.Name</dd>
+
+            <dt class="col-sm-3">Yayın Tarihi</dt>
+            <dd class="col-sm-9">@Model.CreatedDate.ToShortDateString()</dd>
+
+            <dt class="col-sm-3">Açıklama</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary">İlanlara Dön</a>
+    <a asp-action="Create" asp-controller="Applications" asp-route-jobPostId="@Model.Id" class="btn btn-success">Bu İlana Başvur</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+</div>

@@ -1,0 +1,34 @@
+@model JobBoard.Models.JobApplication
+@{
+    ViewData["Title"] = "Başvuru Yap";
+}
+
+<h2>İlana Başvur</h2>
+<h5 class="text-muted">@ViewData["JobPostTitle"]</h5>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- ViewData ile ilan bilgisini hidden field olarak ekleme -->
+            <input type="hidden" name="JobPostId" value="@ViewData["JobPostId"]" />
+
+            <div class="mb-3">
+                <label asp-for="ApplicantName" class="form-label"></label>
+                <input asp-for="ApplicantName" class="form-control" />
+                <span asp-validation-for="ApplicantName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ApplicantEmail" class="form-label"></label>
+                <input asp-for="ApplicantEmail" class="form-control" />
+                <span asp-validation-for="ApplicantEmail" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Başvuru Gönder</button>
+            <a asp-action="Index" asp-controller="JobPosts" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>
